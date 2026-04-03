@@ -1,0 +1,87 @@
+{
+  "run_id": "eval-1-iteration-1",
+  "date": "2026-04-03",
+  "model": "claude-opus-4-6",
+  "duration_seconds": 243,
+  "prompt": "download https://arxiv.org/pdf/2401.04088 and https://arxiv.org/pdf/2312.11805 and build me a knowledge vault",
+  "expectations": [
+    {
+      "id": "pdfs-downloaded",
+      "text": "raw/ contains 2 PDF files with non-zero size",
+      "passed": true,
+      "evidence": "2 PDFs: mixtral (2.4MB), gemini (27MB)"
+    },
+    {
+      "id": "docling-extracted",
+      "text": "extracted/ contains .md files for each PDF",
+      "passed": true,
+      "evidence": "gemini-2312.11805.md (1665 lines), mixtral-2401.04088.md (630 lines)"
+    },
+    {
+      "id": "vault-structure",
+      "text": "vault/ has .obsidian/app.json, Index.md, documents/, wiki/, pages/",
+      "passed": true,
+      "evidence": "All dirs present"
+    },
+    {
+      "id": "documents-have-frontmatter",
+      "text": "Each vault/documents/*.md has YAML frontmatter with title, source, tags",
+      "passed": true,
+      "evidence": "Both have title + source in YAML"
+    },
+    {
+      "id": "documents-preserve-content",
+      "text": "vault/documents/*.md contains the full Docling extraction (not truncated or summarized)",
+      "passed": false,
+      "evidence": "mixtral: 630 extracted → 153 in vault (75% truncated). gemini: 1665 → 261 (84% truncated). Agent summarized instead of copying verbatim."
+    },
+    {
+      "id": "wiki-articles-exist",
+      "text": "vault/wiki/ contains 3+ markdown files",
+      "passed": true,
+      "evidence": "5 articles: executive-summary, key-findings, model-comparison, technical-architecture, safety-alignment"
+    },
+    {
+      "id": "wiki-grounded-citations",
+      "text": "Wiki articles contain [[documents/...]] wikilinks citing specific facts from the documents",
+      "passed": true,
+      "evidence": "13-20 [[documents/...]] citations per article (78 total)"
+    },
+    {
+      "id": "wiki-no-hallucination",
+      "text": "Wiki articles do not contain claims that cannot be traced to the extracted document text",
+      "passed": true,
+      "evidence": "Spot-checked: MMLU 70.6% (Mixtral), 90.04% (Gemini), GSM8K 74.4% — all match papers"
+    },
+    {
+      "id": "page-images-extracted",
+      "text": "vault/pages/ contains PNG files extracted by Docling",
+      "passed": true,
+      "evidence": "40 PNGs in vault/pages/"
+    },
+    {
+      "id": "index-links-all",
+      "text": "Index.md contains wikilinks to every document and every wiki article",
+      "passed": true,
+      "evidence": "2 document links + 5 wiki links in Index.md"
+    },
+    {
+      "id": "canvas-exists",
+      "text": "vault/canvas/overview.canvas exists and is valid JSON with nodes and edges arrays",
+      "passed": true,
+      "evidence": "Valid JSON with 14 nodes, 9 edges"
+    },
+    {
+      "id": "canvas-references-files",
+      "text": "Canvas nodes reference actual files in vault",
+      "passed": true,
+      "evidence": "11 file nodes: 2 documents, 3 page images, 5 wiki articles, 1 Index"
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "failed": 1,
+    "total": 12,
+    "pass_rate": 0.917
+  }
+}
