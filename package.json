@@ -1,0 +1,15 @@
+{
+  "name": "collector",
+  "version": "0.1.0",
+  "description": "Agent harness: crawl PDFs → Docling extract → Obsidian wiki with grounded citations",
+  "type": "module",
+  "bin": {
+    "collector": "./collect.mjs"
+  },
+  "scripts": {
+    "collect": "node collect.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.1.0"
+  }
+}
